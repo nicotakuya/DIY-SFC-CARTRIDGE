@@ -1,9 +1,9 @@
 # DIY SFC CARTRIDGE
 ## 概要
-スーファミ用のフラッシュROMカートリッジ基板の自作。
+SFC用のフラッシュROMカートリッジ基板の自作。
 <img width="954" height="409" alt="Image" src="https://github.com/user-attachments/assets/cedea6fb-3dfc-4956-9566-e98fc81921a8" />
 
-・フラッシュROMを2つ載せると8Mbitになります。1つだけ載せると4Mbitです。この場合はROM信号をCHIP0に直結しますので、74HC139が不要です。
+・4MbitフラッシュROMを2つ載せると8Mbitになります。
 
 ・PICマイコンには「SuperCIC」を書き込みます。
 
@@ -17,28 +17,32 @@
 ・sfc.prg : フラッシュROM書き込みプログラム。Raspberry Pi+Pi STARTER用。
 
 ## 部品リスト
-### カートリッジ基板
-・4Mbit フラッシュメモリ SST39SF040-70-4C-PHE
+カートリッジ基板
+・(U1/U2)4Mbit フラッシュメモリ SST39SF040-70-4C-PHE
 
-・PICマイコン PIC12F629-I/P
+・(U3)74HC139
 
-・74HC139/74LS139
+4Mbitが1個の場合はJP1=ONにして、ROM信号をCHIP0に直結しますので、74HC139が不要です。
 
-・リセッタブルヒューズ
+・(U4)PICマイコン PIC12F629-I/P
 
-・積層セラミックコンデンサもしくは電解コンデンサ
+・(PSW1)リセッタブルヒューズ
 
-### フラッシュROMライター
-・16bit I/Oエキスパンダ MCP23S17
+・(C1)100 micro F 電解コンデンサ
 
-・カードエッジコネクタ
+ライター
+・(U1/U2)16bit I/Oエキスパンダ MCP23S17
 
-・小信号ダイオード
+・(U3)48M05 5V低ドロップ三端子レギュレータ
 
-・抵抗
+・(CN1)カードエッジコネクタ
 
-・LED
+・(D1/D2)小信号ダイオード
 
-・リセッタブルヒューズ
+・(R1/R2/R3)1.5k ohm 抵抗
 
-・積層セラミックコンデンサもしくは電解コンデンサ
+・(LED1/LED2/LED3)LED
+
+・(PSW1)リセッタブルヒューズ
+
+・(C1)100 micro F 電解コンデンサ
